@@ -72,6 +72,9 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/profile/updateCustomer/{id}', [UserController::class, 'profilecustomerupdate'])->name('customer.update');
 
     Route::resource('/admin-skill', \App\Http\Controllers\SkillController::class);
+
+    Route::resource('admin-position', \App\Http\Controllers\PositionController::class);
+
     Route::post('/admin/skills/store', [\App\Http\Controllers\SkillController::class, 'store'])->name('admin.skills.store');
 
     Route::get('/customer-request', [\App\Http\Controllers\CustomerRequestController::class, 'index'])->name('customer-employee.index');
@@ -80,6 +83,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/filter', [\App\Http\Controllers\CustomerRequestController::class, 'filter'])->name('filter');
 
     Route::get('/customer-employee/{id}', [\App\Http\Controllers\CustomerEmployeeController::class, 'show'])->name('customer-employee.show');
+
+    Route::get('/customer-employee-admin/{id}', [\App\Http\Controllers\CustomerEmployeeController::class, 'showAdmin'])->name('customer-employee-admin.show');
+
     Route::post('/favorite/{id}', [\App\Http\Controllers\CustomerEmployeeController::class, 'addFavorite'])->name('favorite.add');
     Route::delete('/favorite/{id}', [\App\Http\Controllers\CustomerEmployeeController::class, 'removeFavorite'])->name('favorite.remove');
     

@@ -64,16 +64,27 @@ class SkillController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateSkillRequest $request, Skill $skill)
-    {
-        //
-    }
+public function update(Request $request, $id)
+{
+    $request->validate([
+        'name' => 'required|string|max:255',
+    ]);
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Skill $skill)
-    {
-        //
-    }
+    $skill = Skill::findOrFail($id);
+
+    $skill->update([
+        'name' => $request->name,
+    ]);
+
+    return redirect('/admin-skill')->with('success', 'Skill berhasil diperbarui.');
+}
+
+public function destroy($id)
+{
+    $skill = Skill::findOrFail($id);
+    $skill->delete();
+
+    return redirect('/admin-skill')->with('success', 'Skill berhasil dihapus.');
+}
+
 }

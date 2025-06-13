@@ -11,7 +11,15 @@
                 <i data-feather="plus"></i> Tambah Skill
             </button>
         </div>
-
+         {{-- Session Alert --}}
+            @foreach (['success', 'warning', 'error'] as $type)
+                @if (session($type))
+                    <div class="alert alert-{{ $type }} alert-dismissible fade show" role="alert">
+                        {{ session($type) }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
+            @endforeach
         <div class="card-body">
             <div class="table-responsive">
                 <table class="table table-hover align-middle" id="tabledata">
@@ -28,15 +36,47 @@
                             <td class="text-dark">{{ $loop->iteration }}</td>
                             <td class="text-dark">{{ $skill->name }}</td>
                             <td class="text-center">
-                                <form action="#" method="POST" class="d-inline">
+                                <!-- Tombol Edit -->
+                                <button type="button" class="btn btn-warning me-1" data-bs-toggle="modal" data-bs-target="#editSkillModal{{ $skill->id }}" title="Edit">
+                                    <i data-feather="edit-2" width="18" height="18"></i>
+                                </button>
+
+                                <!-- Modal Edit Skill -->
+                                    <div class="modal fade" id="editSkillModal{{ $skill->id }}" tabindex="-1" aria-labelledby="editSkillModalLabel{{ $skill->id }}" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <form action="/admin-skill/{{ $skill->id }}" method="POST">
+                                                    @csrf
+                                                    @method('PUT')
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title text-dark" id="editSkillModalLabel{{ $skill->id }}">Edit Skill</h5>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <div class="mb-3">
+                                                            <label for="name{{ $skill->id }}" class="form-label text-dark">Nama Skill</label>
+                                                            <input type="text" name="name" id="name{{ $skill->id }}" class="form-control" value="{{ $skill->name }}" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn button-batal" data-bs-dismiss="modal">Batal</button>
+                                                        <button type="submit" class="btn button-simpan">Update</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                <!-- Tombol Hapus -->
+                                <form action="/admin-skill/{{ $skill->id }}" method="POST" class="d-inline">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn button-hapus me-1" 
-                                            onclick="return confirm('Yakin ingin menghapus skill ini?')" 
-                                            title="Hapus">
+                                    <button type="submit" class="btn button-hapus me-1" onclick="return confirm('Yakin ingin menghapus skill ini?')" title="Hapus">
                                         <i class="align-middle" data-feather="trash-2" width="18" height="18"></i>
                                     </button>
                                 </form>
+
                             </td>
                         </tr>
                         @endforeach

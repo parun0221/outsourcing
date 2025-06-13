@@ -23,7 +23,7 @@
                 <h5 class="fw-bold text-dark mb-0">Informasi Pengguna</h5>
             </div>
             <div class="card-body">
-                @if (Auth::user()->customer->favoriteEmployees->contains($employees->id))
+                {{-- @if (Auth::user()->customer->favoriteEmployees->contains($employees->id))
                     <form action="{{ route('favorite.remove', $employees->id) }}" method="POST">
                         @csrf
                         @method('DELETE')
@@ -34,7 +34,7 @@
                         @csrf
                         <button>Tambahkan ke Favorit</button>
                     </form>
-                @endif
+                @endif --}}
                 <div class="row align-items-center gap-2">
                     <div class="col-auto">
                         @if($employees->user->profile_photo)

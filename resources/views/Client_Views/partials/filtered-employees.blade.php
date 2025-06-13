@@ -59,11 +59,29 @@
     </div>
 
     <!-- Footer -->
-    <div class="talent-footer">
-      <a href="/customer-employee/{{ $employee->id }}" class="btn button-view me-1" title="Detail">
-        <i class="align-middle" style="margin-bottom: 2px" data-feather="eye" width="18" height="18"></i>
-      </a>
-    </div>
+<!-- Footer -->
+<div class="talent-footer">
+  <!-- Tombol detail -->
+  <a href="/customer-employee/{{ $employee->id }}" class="btn button-view me-1" title="Detail">
+    <i class="align-middle" style="margin-bottom: 2px" data-feather="eye" width="18" height="18"></i>
+  </a>
+
+  <!-- Tombol WhatsApp -->
+  @php
+      $namaTalent = $employee->user->name;
+      $idTalent = $employee->id;
+      $namaClient = Auth::user()->name;
+      $idClient = Auth::user()->customer->id;
+      $pesan = urlencode("Halo Selamat Siang, saya  $namaClient (ID: $idClient), saya tertarik dengan profil $namaTalent (ID: $idTalent) di TALMAS. Boleh berdiskusi lebih lanjut?");
+  @endphp
+
+  
+    <a href="https://wa.me/6281361948762?text={{ $pesan }}" class="btn button-wa" target="_blank" title="Hubungi via WhatsApp">
+      <i class="align-middle" data-feather="message-circle" width="18" height="18"></i>
+    </a>
+  
+</div>
+
   </div>
 @endforeach
 

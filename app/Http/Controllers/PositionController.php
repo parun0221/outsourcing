@@ -1,66 +1,53 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Position;
-use App\Http\Requests\StorePositionRequest;
-use App\Http\Requests\UpdatePositionRequest;
+use Illuminate\Http\Request;
 
 class PositionController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $positions = Position::all();
+        return view('admin_views.position.index', compact('positions'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => 'required|string|max:255|unique:positions,name',
+            'description' => 'nullable|string',
+        ]);
+
+        Position::create([
+            'name' => $request->name,
+            'description' => $request->description,
+        ]);
+
+        return redirect('/admin-position')->with('success', 'Position berhasil ditambahkan.');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StorePositionRequest $request)
+    public function update(Request $request, $id)
     {
-        //
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+
+        $position = Position::findOrFail($id);
+        $position->update([
+            'name' => $request->name,
+            'description' => $request->description,
+        ]);
+
+        return redirect('/admin-position')->with('success', 'Position berhasil diperbarui.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Position $position)
+    public function destroy($id)
     {
-        //
-    }
+        $position = Position::findOrFail($id);
+        $position->delete();
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Position $position)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdatePositionRequest $request, Position $position)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Position $position)
-    {
-        //
+        return redirect('/admin-position')->with('success', 'Position berhasil dihapus.');
     }
 }

@@ -7,7 +7,15 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h4 class="fw-bold">Tambah Client</h4>
     </div>
-
+         {{-- Session Alert --}}
+            @foreach (['success', 'warning', 'error'] as $type)
+                @if (session($type))
+                    <div class="alert alert-{{ $type }} alert-dismissible fade show" role="alert">
+                        {{ session($type) }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
+            @endforeach
     <div class="card p-4">
         <form action="/admin-customer" method="POST">
             @csrf

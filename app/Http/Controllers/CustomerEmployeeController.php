@@ -40,6 +40,15 @@ class CustomerEmployeeController extends Controller
         return view('Client_Views.Client.show', compact('employees'));
     }
 
+    public function showAdmin(string $id)
+    {
+        $customeremployees = CustomerEmployee::with(['customer', 'employee', 'attendances', 'weeklyReports' , 'evaluations'])
+        ->where('customer_id', $id)
+        ->get();
+
+        return view('Admin_Views.Client.showCE', compact('customeremployees'));
+    }
+
     public function addFavorite($employeeId)
     {
         $customer = Auth::user()->customer;
@@ -199,18 +208,25 @@ public function filterFavorites(Request $request)
 
 
     public function configEmployee(string $id)
-    {
-        
+{
     $customeremployee = CustomerEmployee::with(['employee', 'customer', 'attendances', 'leaveRequests'])->findOrFail($id);
 
-        return view('Client_Views.employee.config', compact('customeremployee'));
+    if (Auth::user()->role === 'admin') {
+        return view('Admin_Views.talent.config', compact('customeremployee'));
     }
+
+    return view('Client_Views.employee.config', compact('customeremployee'));
+}
+
 
         public function configAbsensi(string $id)
     {
         
         $attendances = Attendance::with(['customeremployee'])->where('customer_employee_id', $id)->get();
         $customeremployee = CustomerEmployee::with(['employee', 'customer', 'attendances', 'leaveRequests'])->findOrFail($id);
+        if (Auth::user()->role === 'admin') {
+            return view('Admin_Views.talent.absensi', compact('customeremployee', 'attendances'));
+        }
         return view('Client_Views.employee.absensi', compact('customeremployee', 'attendances'));
     }
 
@@ -219,6 +235,9 @@ public function filterFavorites(Request $request)
         
         $weeklies = WeeklyReport::with(['customeremployee'])->where('customer_employee_id', $id)->get();
         $customeremployee = CustomerEmployee::with(['employee', 'customer', 'attendances', 'leaveRequests'])->findOrFail($id);
+        if (Auth::user()->role === 'admin') {
+            return view('Admin_Views.talent.weekly', compact('customeremployee', 'weeklies'));
+        }
         return view('Client_Views.employee.weekly', compact('customeremployee', 'weeklies'));
     }
 
@@ -226,6 +245,9 @@ public function filterFavorites(Request $request)
     {
         $evaluations = Evaluation::with(['customeremployee'])->where('customer_employee_id', $id)->get();
         $customeremployee = CustomerEmployee::with(['employee', 'customer', 'attendances', 'leaveRequests', 'evaluations'])->findOrFail($id);
+        if (Auth::user()->role === 'admin') {
+            return view('Admin_Views.talent.evaluation', compact('customeremployee', 'evaluations'));
+        }
         return view('Client_Views.employee.evaluation', compact('customeremployee', 'evaluations'));
     }
 
@@ -289,6 +311,7 @@ public function filterFavorites(Request $request)
                     ];
                 });
 
+
                 return view('Client_Views.employee.openevaluation', compact('evaluation', 'processedReports'));
             }
 
@@ -296,6 +319,11 @@ public function filterFavorites(Request $request)
     {
         $evaluation = Evaluation::with(['customeremployee'])->where('id', $id)->firstOrFail();
         $customeremployee = CustomerEmployee::with(['employee', 'customer', 'attendances', 'leaveRequests', 'evaluations'])->findOrFail($evaluation->customer_employee_id);
+
+        if (Auth::user()->role === 'admin') {
+            return view('Admin_Views.talent.evaluationgive', compact('customeremployee', 'evaluation'));
+        }
+
         return view('Client_Views.employee.evaluationgive', compact('customeremployee', 'evaluation'));
     }
 
@@ -331,6 +359,11 @@ public function filterFavorites(Request $request)
     {
         $leaves = LeaveRequest::with(['customeremployee'])->where('customer_employee_id', $id)->get();
         $customeremployee = CustomerEmployee::with(['employee', 'customer', 'attendances', 'leaveRequests'])->findOrFail($id);
+
+        if (Auth::user()->role === 'admin') {
+            return view('Admin_Views.talent.requests', compact('customeremployee', 'leaves'));
+        }
+
         return view('Client_Views.employee.requests', compact('customeremployee', 'leaves'));
     }
 

@@ -11,7 +11,15 @@
                 <i data-feather="plus"></i> Tambah Talent
             </a>
         </div>
-
+         {{-- Session Alert --}}
+            @foreach (['success', 'warning', 'error'] as $type)
+                @if (session($type))
+                    <div class="alert alert-{{ $type }} alert-dismissible fade show" role="alert">
+                        {{ session($type) }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
+            @endforeach
         <div class="card-body">
             <div class="table-responsive">
                 <table class="table table-hover align-middle" id="tabledata">
@@ -143,6 +151,29 @@
                                     }
                                 </script>
 
+                                                                <!-- Tombol Lihat Serial Number -->
+                                <button type="button" class="btn btn-secondary btn-serial" data-bs-toggle="modal" data-bs-target="#serialModal{{ $user->id }}">
+                                <i class="align-middle" data-feather="key" width="18" height="18"></i>
+                                </button>
+
+                                <!-- Modal Serial Number -->
+                                <div class="modal fade" id="serialModal{{ $user->id }}" tabindex="-1" aria-labelledby="serialModalLabel{{ $user->id }}" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="serialModalLabel{{ $user->id }}">Serial Number Talent</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body text-center">
+                                        <p id="serialText{{ $user->employee->id }}" class="mb-3 fw-bold">{{ $user->employee->serial_number ?? 'Serial tidak tersedia' }}</p>
+                                        <button class="btn btn-outline-primary" onclick="copyToClipboard('{{ $user->employee->id }}')">Salin Serial</button>
+                                    </div>
+                                    </div>
+                                </div>
+                                </div>
+
+
+
                             </td>
                         </tr>
                         @endforeach
@@ -153,5 +184,21 @@
         </div>
     </div>
 </div>
+
+
+<script>
+  feather.replace();
+</script>
+
+<script>
+  function copyToClipboard(id) {
+    const text = document.getElementById('serialText' + id).innerText;
+    navigator.clipboard.writeText(text).then(function() {
+      alert('Serial number disalin!');
+    }, function(err) {
+      alert('Gagal menyalin: ', err);
+    });
+  }
+</script>
 
 @endsection

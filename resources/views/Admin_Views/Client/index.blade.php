@@ -11,7 +11,15 @@
                 <i data-feather="plus"></i> Tambah Client
             </a>
         </div>
-
+         {{-- Session Alert --}}
+            @foreach (['success', 'warning', 'error'] as $type)
+                @if (session($type))
+                    <div class="alert alert-{{ $type }} alert-dismissible fade show" role="alert">
+                        {{ session($type) }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
+            @endforeach
         <div class="card-body">
             <div class="table-responsive">
                 <table class="table table-hover align-middle custom-table" id="tabledata">
@@ -36,7 +44,7 @@
                                 </span>
                             </td>
                             <td class="text-center">
-                                <a href="/customer-employee/{{ $user->customer->id }}" class="btn button-view me-1" title="Detail">
+                                <a href="/customer-employee-admin/{{ $user->customer->id }}" class="btn button-view me-1" title="Detail">
                                     <i class="align-middle" style="margin-bottom: 2px" data-feather="eye" width="18" height="18"></i>
                                 </a>
 

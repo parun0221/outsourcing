@@ -35,6 +35,13 @@
                 <div>Skill</div>
             </a>
         </li>
+
+        <li class="menu-item {{ request()->is('admin-position*') ? 'active' : '' }}">
+            <a href="/admin-position" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-trophy"></i>
+                <div>Position</div>
+            </a>
+        </li>
         @endcan
         
         @can('isCustomer', Auth::user())     

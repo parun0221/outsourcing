@@ -63,7 +63,18 @@
                 <h1 class="fw-bold">Talent Pool, Performance Management</h1>
                 <p class="text-muted">Jaringan Profesional dan Pengelolaan Talenta dalam Satu Platform.</p>
                 <p>TALMAS membantu Anda mengelola kinerja tim secara efektif dan membangun talent pool berkualitas. Temukan peluang kerja, optimalkan pengelolaan talenta, dan dorong pertumbuhan karier dalam satu ekosistem profesional.</p>
-                <a href="/login" class="tombol">Daftarkan Dirimu</a>
+                <a href="/register" class="tombol">Daftarkan Dirimu</a>
+                <a 
+                href="https://wa.me/6281361948762?text=Saya%20berminat%20untuk%20bekerja%20sama%20dengan%20Anda" 
+                class="tombol wa-button" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                >
+                <img src="https://img.icons8.com/color/24/000000/whatsapp--v1.png" alt="WhatsApp" style="vertical-align:middle; margin-right:8px;">
+                Daftar Sebagai Client
+                </a>
+
+
             </div>
     
             <!-- Bagian Kanan (Gambar Ilustrasi) -->

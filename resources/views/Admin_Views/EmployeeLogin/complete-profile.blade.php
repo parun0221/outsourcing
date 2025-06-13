@@ -6,7 +6,15 @@
 <div class="container mt-4">
     <div class="card shadow-sm p-4 text-center">
         <h4 class="fw-bold text-dark">Lengkapi Profil Anda</h4>
-        
+                 {{-- Session Alert --}}
+            @foreach (['success', 'warning', 'error'] as $type)
+                @if (session($type))
+                    <div class="alert alert-{{ $type }} alert-dismissible fade show" role="alert">
+                        {{ session($type) }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
+            @endforeach
         <!-- Step Indicator -->
         <div class="d-flex justify-content-center my-3">
             <div class="step rounded-circle me-2 active" id="step1" onclick="showStep(1)">1</div>
